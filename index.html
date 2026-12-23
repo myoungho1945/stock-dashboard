@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미국주식 관심종목</title>
-<meta name="claude:search" content="미국주식 관심종목 대시보드. 홈에서 오늘 요약, 별표로 모은 내 종목, 투자 시그널, 다가오는 실적발표를 보고, 종목을 누르면 가격 차트, 전 분기 대비 매출 추이, 경쟁사 비교, 투자 지표, 옵션을 볼 수 있다. 마켓맵(히트맵)과 지수·VIX·금리·유가, 연속 양봉·바닥 반등·이격도·골든크로스 표, 용어 설명이 있는 주식 스크리너.">
+<meta name="claude:search" content="미국주식 관심종목 대시보드. 홈에서 오늘 요약, 별표로 모은 관심종목 그룹, 투자 시그널, 다가오는 실적발표를 보고, 종목을 누르면 가격 차트, 전 분기 대비 매출 추이, 경쟁사 비교, 투자 지표, 옵션을 볼 수 있다. 마켓맵(히트맵)과 지수·VIX·금리·유가, 연속 양봉·바닥 반등·이격도·골든크로스 표, 용어 설명이 있는 주식 스크리너.">
 <meta name="robots" content="noindex">
 <style>
 /* 화면 글꼴: Pretendard(SIL OFL 1.1)에서 쓰는 글자와 굵기 400~600만 추린 파일. templates/fonts/OFL.txt */
@@ -995,7 +995,7 @@ table.t tbody tr[data-sym] { cursor: pointer; }
 #term-b .ex { background: var(--color-surface-alt); border-radius: var(--radius-md); padding: var(--space-3); display: flex; gap: var(--space-2); font-size: var(--text-sm); } .ex span { color: var(--color-primary); font-weight: var(--fw-strong); flex: none; }
 .term-all > div { padding: var(--space-4) 0; border-bottom: var(--line) solid var(--color-border); } .term-all h3 { font-size: var(--text-md); }
 .term-f { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-5); } .term-f .linkbtn { min-height: 44px; padding: 0 var(--space-4); } .term-f [hidden] { display: none; }
-.toast { position: fixed; left: 50%; bottom: calc(var(--space-16) + var(--space-6) + env(safe-area-inset-bottom)); transform: translate(-50%, var(--space-4)); z-index: 80; max-width: calc(100vw - var(--space-8)); padding: var(--space-3) var(--space-5); border-radius: var(--radius-full); background: var(--color-text); color: var(--color-surface); font-size: var(--text-sm); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.toast { position: fixed; left: 50%; bottom: calc(var(--space-16) + var(--space-6) + env(safe-area-inset-bottom)); transform: translate(-50%, var(--space-4)); z-index: 80; width: max-content; max-width: calc(100vw - var(--space-8)); word-break: keep-all; padding: var(--space-3) var(--space-5); border-radius: var(--radius-full); background: var(--color-text); color: var(--color-surface); font-size: var(--text-sm); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 .morebtn { appearance: none; display: block; width: 100%; min-height: 48px; margin-top: var(--space-3); border: var(--line) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; }
 .morebtn span { color: var(--color-text-muted); font-weight: var(--fw-regular); margin-left: var(--space-1); } .morebtn:hover { background: var(--color-surface-alt); }
@@ -1011,7 +1011,6 @@ table.t tbody tr[data-sym] { cursor: pointer; }
 .gacc > .gsec { border-top: var(--line) solid var(--color-border); } .gacc > .gsec:first-child { border-top: 0; }
 .gacc .fav-l { padding-bottom: var(--space-2); } .list > .gsec { grid-column: 1 / -1; border-bottom: var(--line) solid var(--color-border); } .list > .g0 { grid-column: 1 / -1; }
 .g0 { padding: var(--space-2) var(--space-1) var(--space-4); } .gbt { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
-#g-man { margin-left: auto; min-height: 40px; } #g-man[hidden], #view-seg [hidden] { display: none; } #g-man + .side-sort { margin-left: 0; }
 #grp-b { overflow: auto; overscroll-behavior: contain; word-break: keep-all; } #grp-t { font-size: var(--text-xl); outline: none; overflow-wrap: anywhere; }
 .gl { display: flex; justify-content: space-between; margin: var(--space-4) 0 var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
 .gin { width: 100%; height: var(--space-12); padding: 0 var(--space-4); border: var(--line) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: max(16px, var(--text-md)); }
@@ -1026,8 +1025,17 @@ table.t tbody tr[data-sym] { cursor: pointer; }
 .gck { width: 24px; height: 24px; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1.5px var(--color-border); display: grid; place-items: center; } .gck svg { width: 16px; height: 16px; fill: none; stroke: transparent; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .gr[aria-pressed="true"] .gck { background: var(--color-primary); box-shadow: none; } .gr[aria-pressed="true"] .gck svg { stroke: var(--color-surface); }
 #grp-f { flex-wrap: wrap; } #grp-f .pri { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-surface); } #grp-f .warn { color: var(--color-warning); border-color: var(--color-warning); } #grp-f [disabled] { opacity: .4; cursor: default; } .gmv { display: flex; gap: var(--space-2); margin-right: auto; }
-@media (max-width: 700px) { .side-row:has(#g-man:not([hidden])) { flex-wrap: wrap; } .side-row:has(#g-man:not([hidden])) .chipbar { flex: 1 0 100%; } #g-man { margin-left: 0; } #g-man + .side-sort { margin-left: auto; } }
-@media (max-width: 1100px) { #g-man { min-height: 44px; } }
+/* 그룹 고르기 줄 · 점(이동) · 그룹 편집 창 */
+#fav-row { flex-wrap: nowrap; align-items: flex-start; } #g-chips { flex: 1 1 0; min-width: 0; flex-wrap: wrap; overflow: visible; } #g-chips .fchip { max-width: 100%; height: auto; min-height: 40px; overflow-wrap: anywhere; } #g-chips .add { color: var(--color-primary); } @media (max-width: 1100px) { .ltools .chipbar { overflow: visible; } #g-chips .fchip { min-height: 44px; } }
+.scell { display: grid; justify-items: center; align-content: center; } .scell .hnd { margin-top: calc(-1 * var(--space-1)); }
+.hnd { appearance: none; border: 0; background: none; padding: 0; width: 44px; height: 40px; display: grid; place-items: center; color: var(--color-text-muted); cursor: grab; border-radius: var(--radius-full); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .hnd svg { width: 22px; height: 22px; } .hnd:hover { background: var(--color-surface-alt); }
+.ge .hnd { width: 40px; height: 44px; } .ge .hnd, #s-list:has(#fav-row:not([hidden])) .hnd { touch-action: none; }
+.drag { position: relative; z-index: 5; background: var(--color-surface); box-shadow: var(--shadow-md); border-radius: var(--radius-md); pointer-events: none; } .dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.gsub { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--color-text-muted); } .ges { margin-top: var(--space-3); }
+.ge { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; min-height: 52px; } .ge.all { grid-template-columns: minmax(0, 1fr); padding-left: 40px; } .ge .linkbtn { min-height: 44px; border: 0; background: none; }
+.ge-n { appearance: none; border: 0; background: none; padding: 0; min-height: 48px; font: inherit; color: var(--color-text); text-align: left; cursor: pointer; display: flex; align-items: center; gap: var(--space-2); } .ge-n b { font-weight: var(--fw-medium); overflow-wrap: anywhere; min-width: 0; } .ge-n small { flex: none; font-size: var(--text-sm); color: var(--color-text-muted); } .ge-n:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.gadd { appearance: none; display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; min-height: 48px; margin-top: var(--space-3); border: var(--line) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .gadd svg { width: 18px; height: 18px; } .gadd:hover { background: var(--color-surface-alt); }
+.gmo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); } .gmo .linkbtn { min-height: 44px; padding: 0 var(--space-1); } .gmo [disabled] { opacity: .4; cursor: default; }
 /* 예상일 = 테두리만, 확정 = 채움 */
 .erow.est .dblk { background: none; box-shadow: inset 0 0 0 var(--line) var(--color-warning); color: var(--color-warning); }
 .erow.est .dbadge { background: var(--color-warning-subtle); color: var(--color-warning); }
@@ -1048,7 +1056,7 @@ table.t tbody tr[data-sym] { cursor: pointer; }
   .linkbtn { min-width: 44px; }
   .seg button { white-space: nowrap; }
   .h-ctl .seg button { padding: 0 var(--space-1); }
-  #view-seg .fchip { flex: none; padding: 0 var(--space-3); }
+  #g-chips .fchip { flex: none; padding: 0 var(--space-3); }
   .cardmode table.mcards tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fold { min-height: 36px; position: relative; } .fold::after { content: ''; position: absolute; inset: calc(-1 * var(--space-1)); }
   .chip { padding: 0 var(--space-3); font-size: var(--text-sm); }
@@ -1059,14 +1067,14 @@ table.t tbody tr[data-sym] { cursor: pointer; }
   .mapcard .mchip { height: 36px; } .mapchips { gap: var(--space-2) var(--space-1); }
   .htile .s, .stile .s, .item .tk, .emain .sub, .emain .nm small, .ekv span { font-size: 15px; }
   .ekv b, .item .px span, .mkt b, .rs-t .n b { font-size: 16px; } .ekv b { font-size: 16px; }
-  .ltools .chipbar:not(#view-seg), #reb-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ltools .chipbar:not(#g-chips), #reb-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ebar { flex-direction: column; }
   .msort.esort { width: auto; }
   #earn-win { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #reb-tabs { grid-template-columns: repeat(4, auto); gap: var(--space-1); }
   .ltools .fchip, #earn-win .fchip, #reb-tabs .fchip { padding: 0 var(--space-1); }
   .side-row { flex-wrap: nowrap; } .side-sort { min-width: 0; }
-  .irow .star { width: 40px; margin-right: calc(-1 * var(--space-3)); }
+  .irow .star, .scell .hnd { width: 40px; } .irow .scell { margin-right: calc(-1 * var(--space-3)); }
   .irow .item { padding-right: 0; }
 }
 @media (max-width: 380px) {
@@ -1102,7 +1110,7 @@ table.t tbody tr[data-sym] { cursor: pointer; }
   .hr .fav-l .item { border-bottom: 0; }
   .fav-0 { justify-content: flex-start; }
   .seg button { min-height: 32px; }
-  .irow .star { width: 36px; } .lhead { padding-right: calc(36px + var(--space-2)); }
+  .irow .star, .scell .hnd { width: 36px; } .lhead { padding-right: calc(36px + var(--space-2)); }
   .hr .h-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .h-earn .erows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
   .h-earn .erow:nth-last-child(2) { border-bottom: 0; }
@@ -1438,17 +1446,12 @@ table.dq td { padding: 0 var(--space-1); height: 48px; white-space: nowrap; } ta
         <div class="ltools">
           <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input class="side-search" id="side-q" type="search" placeholder="종목명 또는 티커 검색" aria-label="종목 검색" autocomplete="off"></div>
           <div class="chipbar lchips" role="group" aria-label="목록 필터">
-            <button class="fchip" type="button" aria-pressed="false" data-filter="fav">내 종목</button>
+            <button class="fchip" type="button" aria-pressed="false" data-filter="fav">그룹 편집</button>
             <button class="fchip" type="button" aria-pressed="true" data-bysec>업종별</button>
             <button class="fchip" type="button" aria-pressed="false" id="f-more" aria-haspopup="menu" aria-expanded="false"></button>
           </div>
           <div class="side-row" id="fav-row" hidden>
-            <div class="chipbar" role="group" aria-label="내 종목 보기" id="view-seg">
-              <button class="fchip" type="button" aria-pressed="false" data-view="group" hidden>그룹별</button>
-              <button class="fchip" type="button" aria-pressed="true" data-view="all">모아 보기</button>
-              <button class="fchip" type="button" aria-pressed="false" data-view="sector">업종별</button>
-            </div>
-            <button class="linkbtn" type="button" id="g-man" data-gman hidden>그룹 편집</button>
+            <div class="chipbar" role="group" aria-label="그룹 고르기" id="g-chips"></div>
           </div>
         </div>
         <div class="sec-head" id="sec-head" hidden></div>
@@ -1759,7 +1762,7 @@ const sizeOf = s => {
 };
 /* 주식은 시가총액 순, ETF(순자산)는 주식 뒤에 따로 */
 const bySize = (a, b) => isEtf(a) - isEtf(b) || (sizeOf(b) ?? -1) - (sizeOf(a) ?? -1);
-let favSide = 'all', sideFilter = 'all', listSec = null;   // sideFilter 'all' = 업종별 화면. listSec: 업종별에서 고른 업종 (null = 업종 단추 화면, SEC_ALL = 전체 종목)
+let sideFilter = 'all', listSec = null;   // sideFilter 'all' = 업종별 화면. listSec: 업종별에서 고른 업종 (null = 업종 단추 화면, SEC_ALL = 전체 종목)
 const SEC_ALL = '전체 종목';
 /* 긴 목록은 20개 먼저, '더 보기'마다 40개씩 */
 const PAGE = 20, PAGE_MORE = 40;
@@ -1769,27 +1772,50 @@ const moreBtn = (n, all, attr = '') => (n = cutN(n, all)) < all ? `<button class
 const FAV_KEY = 'ksw-favs';
 const favs = new Set((() => { try { const a = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch (e) { return []; } })());
 const favList = () => DATA.symbols.filter(s => favs.has(s));
-const starBtn = (s, big = false) => `<button class="star${big ? ' big' : ''}" type="button" data-fav="${esc(s)}" aria-pressed="${favs.has(s)}" aria-label="${esc(nameKo(s))} 내 종목"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>`;
+const starBtn = (s, big = false) => `<button class="star${big ? ' big' : ''}" type="button" data-fav="${esc(s)}" aria-pressed="${favs.has(s)}" aria-label="${esc(nameKo(s))} 관심종목"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>`;
+const DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+const starCell = s => `<div class="scell">${starBtn(s)}${favs.has(s) ? `<button class="hnd" type="button" data-hnd="${esc(s)}" aria-label="${esc(nameKo(s))} 이동">${DOTS}</button>` : ''}</div>`;
+const syncCells = () => document.querySelectorAll('.scell').forEach(c => { const s = c.firstChild.dataset.fav; if (!!c.children[1] === favs.has(s)) return; const f = c.contains(document.activeElement); c.outerHTML = starCell(s); if (f) document.querySelector(`.screen:not([hidden]) .scell [data-fav="${s}"]`)?.focus({preventScroll: true}); });
 let toastT;
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200); }
 function toggleFav(s) {
   const on = !favs.has(s); if (on) favs.add(s); else favs.delete(s);
   let ok = true; try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (e) { ok = false; }
   document.querySelectorAll('[data-fav]').forEach(b => { if (b.dataset.fav === s) b.setAttribute('aria-pressed', String(on)); });
+  syncCells();
   if (!on) { groups.forEach(g => { g.s = g.s.filter(x => x !== s); }); saveGroups(); }
   if (sideFilter === 'fav' && drawn.has('list')) renderList(sideFilter, listN);
-  toast(`${nameKo(s)} ${on ? '내 종목에 추가' : '내 종목에서 제외'}${ok ? '' : ' (이 브라우저는 저장이 막혀 있어 닫으면 사라짐)'}`);
+  toast(`${nameKo(s)} ${on ? '관심종목에 추가' : '관심종목에서 제외'}${ok ? '' : ' (이 브라우저는 저장이 막혀 있어 닫으면 사라짐)'}`);
 }
 /* 내 종목 그룹: 이름은 사용자가 정하고, 한 종목이 여러 그룹에 들어갈 수 있다 (이 브라우저에만 저장) */
 const GRP_KEY = 'ksw-groups';
 let groups = (() => { try { const a = JSON.parse(localStorage.getItem(GRP_KEY) || '[]');
-  return Array.isArray(a) ? a.filter(g => g && typeof g.n === 'string' && g.n.trim() && Array.isArray(g.s)).map(g => ({n: g.n, s: g.s.filter(x => typeof x === 'string'), o: g.o !== false})) : []; } catch (e) { return []; } })();
-let restOpen = true, favView = 'group';
+  return Array.isArray(a) ? a.filter(g => g && typeof g.n === 'string' && g.n.trim() && Array.isArray(g.s)).map(g => ({n: g.n, s: g.s.filter(x => typeof x === 'string'), o: g.o !== false, m: !!g.m})) : []; } catch (e) { return []; } })();
+let restOpen = true;
+/* 그룹 편집 화면에서 고른 그룹: 'all' 전체 · 'rest' 그룹 없음 · 그룹 객체. 순서를 직접 정했으면(m) 그 순서로 보여 준다 */
+const FAVM_KEY = 'ksw-favm';
+let gSel = 'all', favM = (() => { try { return localStorage.getItem(FAVM_KEY) === '1'; } catch (e) { return false; } })(), listSyms = [];
+const favSorted = () => favM ? [...favs].filter(s => snap[s]) : favList().sort(bySize);   // 직접 정한 순서가 있으면 그 순서
+const noGrp = s => !groups.some(g => g.s.includes(s));
+const inGSel = s => gSel === 'all' || (gSel === 'rest' ? noGrp(s) : gSel.s.includes(s));
+const ordOf = () => typeof gSel === 'string' ? [...favs] : gSel.s;
+const isOwn = () => typeof gSel === 'string' ? favM : gSel.m;
+function setOwn(on) { if (typeof gSel === 'string') { favM = on; try { localStorage.setItem(FAVM_KEY, on ? '1' : '0'); } catch (e) { /* 저장 막힘 */ } } else { gSel.m = on; saveGroups(); } }
+/* 화면에 보이는 순서(vis)를 저장한다. 검색으로 가려진 종목은 제자리에 둔다 */
+function saveOrder(vis) {
+  const v = new Set(vis); let k = 0; const own = isOwn(), base = own ? ordOf() : [...DATA.symbols.filter(s => favs.has(s) && inGSel(s)).sort(bySize), ...ordOf()].filter((s, i, a) => a.indexOf(s) === i), out = base.map(s => v.has(s) ? vis[k++] : s);
+  if (typeof gSel === 'string') { favs.clear(); out.forEach(s => favs.add(s)); } else gSel.s = out;
+  saveGroups(); setOwn(true); $('#side-sort').value = 'own';
+}
+function goGroup(g) { gSel = g; closeGrp(); $('#side-q').value = ''; enterScope(); renderList('fav'); if (document.body.dataset.screen === 'list') keepHash(); else go('list'); }
+/* 그룹을 바꾸면 그 그룹에 저장해 둔 정렬로 */
+function enterScope() { sortOpts(true); const e = $('#side-sort'); if (isOwn()) e.value = 'own'; else if (e.value === 'own') e.value = 'size'; }
+function sortOpts(fav) { const e = $('#side-sort'), has = !!e.querySelector('[value="own"]'); if (has === fav) return; const v = e.value; e.innerHTML = Object.entries({...(fav ? {own: '직접 정한 순서'} : {}), ...SORT_L}).map(([k, x]) => `<option value="${k}">${x}</option>`).join(''); e.value = !fav && v === 'own' ? 'size' : v; }
 const saveGroups = () => { try { localStorage.setItem(GRP_KEY, JSON.stringify(groups)); localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); return true; } catch (e) { return false; } };
 groups.forEach(g => g.s.forEach(s => favs.add(s)));
 /* 화면용 묶음: 만든 순서대로, 어느 그룹에도 없는 종목은 맨 뒤 */
 function favGroups() {
-  const L = favList().sort(bySize), out = groups.map((g, i) => ({i, n: g.n, o: g.o, s: L.filter(s => g.s.includes(s))})), rest = L.filter(s => !groups.some(g => g.s.includes(s)));
+  const L = favList().sort(bySize), F = favSorted(), out = groups.map((g, i) => ({i, n: g.n, o: g.o, s: g.m ? g.s.filter(s => snap[s] && favs.has(s)) : L.filter(s => g.s.includes(s))})), rest = F.filter(noGrp);
   if (rest.length) out.push({i: -1, n: '그룹 없음', o: restOpen, s: rest});
   return out;
 }
@@ -1800,6 +1826,7 @@ function refreshFav() {
   if (document.body.dataset.screen === 'home' && $('.h-fav')) $('.h-fav').outerHTML = favHtml();
   if (sideFilter === 'fav' && drawn.has('list')) renderList(sideFilter, listN);
   document.querySelectorAll('.star[data-fav]').forEach(b => b.setAttribute('aria-pressed', String(favs.has(b.dataset.fav))));
+  syncCells();
 }
 /* 그룹 창: list 그룹 목록 · new 새 그룹 · edit 이름과 종목 · pick 한 종목을 넣을 그룹 */
 let gw = null, gwFrom = null;
@@ -1814,8 +1841,14 @@ function drawGrp(focus = true) {
   const {v, i, sym} = gw, btn = (a, l, c = '') => `<button class="linkbtn${c}" type="button" ${a}>${l}</button>`, g = groups[i];
   let title, body, foot;
   if (v === 'list') {
-    title = '그룹 편집'; body = groups.length ? `<div class="grs">${groups.map((x, k) => `<button class="gr nav1" type="button" data-gedit="${k}"><span class="n">${esc(x.n)}</span><small>${x.s.filter(s => snap[s]).length}종목</small><span class="go" aria-hidden="true">›</span></button>`).join('')}</div>` : '<p class="gmsg">아직 만든 그룹이 없습니다.</p>';
-    foot = btn('data-gnew', '새 그룹', ' pri') + btn('data-gx', '닫기');
+    title = '그룹 편집'; body = `<p class="gsub">이름 변경 · 순서 변경 · 삭제할 수 있어요</p><div class="ges"><div class="ge all"><button class="ge-n" type="button" data-ggo="all"><b>전체</b><small>${favList().length}종목</small></button></div>${groups.map((x, k) => `<div class="ge" data-k="${k}"><button class="hnd" type="button" data-gdrag="${k}" aria-label="${esc(x.n)} 순서 옮기기">${DOTS}</button><button class="ge-n" type="button" data-ggo="${k}"><b>${esc(x.n)}</b><small>${x.s.filter(s => snap[s]).length}종목</small></button><button class="linkbtn" type="button" data-gedit="${k}" aria-label="${esc(x.n)} 수정">수정</button></div>`).join('')}</div><button class="gadd" type="button" data-gnew><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${IC_PLUS}</svg>새 그룹 추가</button>`;
+    foot = btn('data-gx', '닫기');
+  } else if (v === 'move') {
+    const cur = typeof gSel === 'string' ? null : gSel, k = listSyms.indexOf(sym), n = listSyms.length, mv = (d, l, off) => btn(`data-mv="${d}"${off ? ' disabled' : ''}`, l), oth = groups.filter(x => x !== cur);
+    title = nameKo(sym); body = `<div class="gl"><span>순서</span><span>${n}개 중 ${k + 1}번째</span></div><div class="gmo">${mv('top', '맨 위', !k)}${mv('up', '위로', !k)}${mv('down', '아래로', k === n - 1)}${mv('end', '맨 아래', k === n - 1)}</div>
+      ${cur ? `<div class="gl"><span>다른 그룹으로 이동</span></div>${oth.length ? `<div class="grs">${oth.map(x => `<button class="gr nav1" type="button" data-gto="${groups.indexOf(x)}"><span class="n">${esc(x.n)}</span><small>${x.s.includes(sym) ? '들어 있음' : `${x.s.filter(s => snap[s]).length}종목`}</small><span class="go" aria-hidden="true">›</span></button>`).join('')}</div>` : '<p class="gmsg">다른 그룹이 없습니다.</p>'}`
+      : groups.length ? `<div class="gl"><span>넣을 그룹</span></div><div class="grs">${groups.map((x, j) => grpRow(`data-gput="${j}"`, x.s.includes(sym), x.n, `${x.s.filter(s => snap[s]).length}종목`)).join('')}</div>` : ''}`;
+    foot = btn('data-gnew', '새 그룹') + btn('data-gout', '관심종목 해제') + btn('data-gx', '완료', ' pri');
   } else if (v === 'new') {
     title = '새 그룹'; body = `<label class="gl" for="g-name">그룹 이름</label><input class="gin" id="g-name" type="text" maxlength="20" autocomplete="off" placeholder="예: 보유종목"><div class="gsug">${['보유종목', '반도체', '소프트웨어', '방산', '바이오'].filter(n => !groups.some(x => x.n === n)).map(n => `<button class="fchip" type="button" data-gsug="${n}">${n}</button>`).join('')}</div><p class="gmsg err" id="g-err" role="alert"></p>`;
     foot = btn('data-gmake', '만들기', ' pri') + btn('data-gx', '취소');
@@ -1824,8 +1857,8 @@ function drawGrp(focus = true) {
       <div class="gl"><label for="g-q">종목</label><span id="g-cnt">${g.s.filter(s => snap[s]).length}종목 선택</span></div><input class="gin" id="g-q" type="search" autocomplete="off" placeholder="종목명 또는 티커 검색" value="${esc(gw.q || '')}"><div class="grs" id="g-rows">${grpPickRows()}</div>`;
     foot = (groups.length > 1 ? `<span class="gmv">${btn(`data-gmove="-1"${i === 0 ? ' disabled' : ''}`, '위로')}${btn(`data-gmove="1"${i === groups.length - 1 ? ' disabled' : ''}`, '아래로')}</span>` : '') + btn('data-gdel', gw.del ? '정말 삭제' : '그룹 삭제', gw.del ? ' warn' : '') + btn('data-gx', '완료', ' pri');
   } else {
-    title = nameKo(sym); body = `<p class="gmsg">넣을 그룹을 고르세요. 여러 개도 됩니다.</p><div class="grs">${groups.map((x, k) => grpRow(`data-gput="${k}"`, x.s.includes(sym), x.n, `${x.s.filter(s => snap[s]).length}종목`)).join('')}</div>`;
-    foot = btn('data-gnew', '새 그룹') + btn('data-gout', '내 종목에서 빼기') + btn('data-gx', '완료', ' pri');
+    title = nameKo(sym); body = `<p class="gmsg">${groups.length ? '넣을 그룹을 고르세요. 여러 개도 됩니다.' : '아직 만든 그룹이 없습니다. 새 그룹을 만들면 이 종목이 들어갑니다.'}</p><div class="grs">${groups.map((x, k) => grpRow(`data-gput="${k}"`, x.s.includes(sym), x.n, `${x.s.filter(s => snap[s]).length}종목`)).join('')}</div>`;
+    foot = btn('data-gnew', '새 그룹') + btn('data-gout', '관심종목 해제') + btn('data-gx', '완료', ' pri');
   }
   $('#grp-b').innerHTML = `<h2 id="grp-t" tabindex="-1">${esc(title)}</h2>${body}`; $('#grp-f').innerHTML = foot;
   if (focus) (v === 'new' ? $('#g-name') : $('#grp-t')).focus({preventScroll: true});
@@ -1847,6 +1880,11 @@ function grpClick(t) {
     const sel = `.screen[id="s-${document.body.dataset.screen}"] [data-gopen="${i}"]`; refreshFav(); $(sel)?.focus({preventScroll: true}); return true; }
   if (at('gx')) return closeGrp();
   if (at('gman')) { openGrp({v: groups.length ? 'list' : 'new'}, at('gman')); return true; }
+  if ((e = at('gsel'))) { const g = e.dataset.gsel; gSel = /^\d/.test(g) ? groups[+g] : g; enterScope(); renderList('fav'); $(`[data-gsel="${g}"]`)?.focus({preventScroll: true}); return true; }
+  if ((e = at('ggo') || at('gdrag'))) { const g = e.dataset.ggo || e.dataset.gdrag; goGroup(/^\d/.test(g) ? groups[+g] : g); return true; }
+  if ((e = at('hnd'))) { const s = e.dataset.hnd; openGrp({v: sideFilter === 'fav' && document.body.dataset.screen === 'list' ? 'move' : 'pick', sym: s}, e); return true; }
+  if ((e = at('mv'))) { const d = e.dataset.mv; moveSym(gw.sym, d); drawGrp(false); ($(`[data-mv="${d}"]:not([disabled])`) || $('#grp-t')).focus({preventScroll: true}); return true; }
+  if ((e = at('gto'))) { const s = gw.sym, to = groups[+e.dataset.gto], from = gSel; if (!to.s.includes(s)) to.s.push(s); from.s = from.s.filter(x => x !== s); saveGroups(); closeGrp(); toast(`${nameKo(s)}: ${from.n} → ${to.n}`); return true; }
   if (at('gnew')) { openGrp({v: 'new', sym: gw?.sym}, at('gnew')); return true; }
   if ((e = at('gedit'))) { openGrp({v: 'edit', i: +e.dataset.gedit}, e); return true; }
   if ((e = at('gsug'))) { $('#g-name').value = e.dataset.gsug; $('#g-err').textContent = ''; return true; }
@@ -1856,9 +1894,47 @@ function grpClick(t) {
   if (at('gout')) { const s = gw.sym; closeGrp(); dropFav(s); return true; }
   if ((e = at('gmove'))) { const i = gw.i, j = i + +e.dataset.gmove; [groups[i], groups[j]] = [groups[j], groups[i]]; gw.i = j; saveGroups(); openGrp({v: 'list'}); toast(`${groups[j].n}: ${j + 1}번째로 옮김`); return true; }
   if (at('gdel')) { if (!gw.del) { gw.del = true; at('gdel').textContent = '정말 삭제'; at('gdel').classList.add('warn'); return true; }
-    const n = groups[gw.i].n; groups.splice(gw.i, 1); saveGroups(); if (groups.length) openGrp({v: 'list'}); else closeGrp(); refreshFav(); toast(`${n} 그룹 삭제. 종목의 별표는 남아 있습니다`); return true; }
+    const n = groups[gw.i].n; if (gSel === groups[gw.i]) gSel = 'all'; groups.splice(gw.i, 1); saveGroups(); if (groups.length) openGrp({v: 'list'}); else closeGrp(); refreshFav(); toast(`${n} 그룹 삭제. 종목의 별표는 남아 있습니다`); return true; }
   return false;
 }
+/* 순서 옮기기: 점을 끌거나, 점을 눌러 나온 창의 단추로, 또는 점에서 위·아래 화살표 키로 */
+function moveSym(s, d) {
+  const L = [...listSyms], i = L.indexOf(s); if (i < 0) return;
+  L.splice(i, 1); L.splice({top: 0, up: Math.max(0, i - 1), down: i + 1, end: L.length}[d], 0, s);
+  saveOrder(L); renderList('fav', listN);
+}
+let noClick = false;
+function dragStart(ev) {
+  const h = ev.target.closest('[data-hnd], [data-gdrag]'); if (!h || ev.button) return;
+  const g = h.hasAttribute('data-gdrag'); if (!g && !(sideFilter === 'fav' && h.closest('#slist'))) return;
+  const row = h.closest(g ? '.ge' : '.irow'), box = row.parentElement, sel = g ? '.ge:not(.all)' : '.irow', sc = g ? $('#grp-b') : null, id = ev.pointerId, x0 = ev.clientX, y0 = ev.clientY;
+  let on = false, x = x0, y = y0, ox, oy, raf = 0;
+  const rows = () => [...box.querySelectorAll(`:scope > ${sel}`)];
+  const place = () => { row.style.transform = ''; const b = row.getBoundingClientRect(); row.style.transform = `translate(${g ? 0 : x - ox - b.left}px, ${y - oy - b.top}px)`; };
+  const step = () => {
+    const lo = sc ? sc.getBoundingClientRect().top + 30 : 90, hi = sc ? sc.getBoundingClientRect().bottom - 30 : innerHeight - 110, v = y < lo ? -9 : y > hi ? 9 : 0;
+    if (v) (sc || window).scrollBy(0, v);
+    const R = rows(), i = R.indexOf(row), j = R.findIndex(o => { if (o === row) return false; const b = o.getBoundingClientRect(); return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; });
+    if (j >= 0) { const b = R[j].getBoundingClientRect(), mid = b.top + b.height / 2, side = Math.abs(b.left - (x0 - ox)) > b.width / 2;
+      if (j > i && (y > mid || side)) row.before(...R.slice(i + 1, j + 1)); else if (j < i && (y < mid || side)) row.after(...R.slice(j, i)); }
+    place(); raf = requestAnimationFrame(step);
+  };
+  const move = e => { if (e.pointerId !== id) return; x = e.clientX; y = e.clientY;
+    if (!on && Math.hypot(x - x0, y - y0) > 6) { on = true; const b = row.getBoundingClientRect(); ox = x0 - b.left; oy = y0 - b.top; row.classList.add('drag'); document.body.classList.add('dragging'); raf = requestAnimationFrame(step); } };
+  const end = e => { if (e.pointerId !== id) return; removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); cancelAnimationFrame(raf);
+    if (!on) return;
+    row.style.transform = ''; row.classList.remove('drag'); document.body.classList.remove('dragging'); noClick = true; setTimeout(() => { noClick = false; }, 60);
+    if (g) { const now = rows().map(o => groups[+o.dataset.k]); groups.splice(0, groups.length, ...now); saveGroups(); drawGrp(false); if (drawn.has('list') && sideFilter === 'fav') renderList('fav', listN); }
+    else { const vis = rows().map(o => o.querySelector('.item').dataset.sym); saveOrder([...vis, ...listSyms.slice(vis.length)]); renderList('fav', listN); } };
+  addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+}
+document.addEventListener('pointerdown', dragStart);
+document.addEventListener('click', ev => { if (noClick) { noClick = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
+document.addEventListener('keydown', ev => {
+  const h = ev.target.closest?.('[data-hnd], [data-gdrag]'), d = {ArrowUp: -1, ArrowDown: 1}[ev.key]; if (!h || !d) return;
+  if (h.dataset.gdrag) { ev.preventDefault(); const i = +h.dataset.gdrag, j = i + d; if (!groups[j]) return; [groups[i], groups[j]] = [groups[j], groups[i]]; saveGroups(); drawGrp(false); $(`[data-gdrag="${j}"]`).focus(); }
+  else if (sideFilter === 'fav' && h.closest('#slist')) { ev.preventDefault(); const s = h.dataset.hnd; moveSym(s, d < 0 ? 'up' : 'down'); $(`#slist [data-hnd="${s}"]`)?.focus(); }
+});
 /* 별표: 그룹이 없으면 바로 켜고 끄고, 그룹이 있으면 넣을 그룹을 고르게 한다 */
 function dropFav(s) { if (favs.has(s)) toggleFav(s); refreshFav(); }
 function starClick(b) { const s = b.dataset.fav; if (!groups.length) { toggleFav(s); return; } if (!favs.has(s)) toggleFav(s); openGrp({v: 'pick', sym: s}, b); }
@@ -1933,7 +2009,7 @@ const itemHtml = (s, wide = false, cap = false, ind = false, tags = null, iv = '
       ${wide ? `<span class="c-cap">${sz != null ? eokUsd(sz) : '—'}</span><span class="c-wk">${chgSpan(r.chg_5d)}</span><span class="c-wk">${chgSpan(r.chg_1m)}</span>` : ''}
       <span class="px"><b>${r.close != null ? `$${fmt(r.close)}` : '—'}</b><span class="pd">${chgSpan(r.day_chg)}</span><span class="pw"><em>1주</em>${chgSpan(r.chg_5d)}</span><span class="pm"><em>1개월</em>${chgSpan(r.chg_1m)}</span></span>
     </button>`;
-  return wide ? `<div class="irow">${row}${starBtn(s)}</div>` : row;
+  return wide ? `<div class="irow">${row}${starCell(s)}</div>` : row;
 };
 /* ---- 그림 조각: 아이콘 · 미니 차트 · 비율 막대 · 위치 막대 (모두 실제 값으로만 그린다) */
 const CHEV_R = '<svg class="n-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
@@ -1994,35 +2070,23 @@ const listHash = () => !inSec() ? `list-${sideFilter}` : listSec === SEC_ALL ? '
 const keepHash = () => history.replaceState({...history.state}, '', `#${listHash()}`);
 function renderList(filter = sideFilter, n = PAGE) {
   sideFilter = filter; listN = n; drawn.add('list');
-  const q = ($('#side-q')?.value || '').trim().toLowerCase(), sk = $('#side-sort').value || 'size', sortBy = SORTS[sk] || bySize;
+  const fav = filter === 'fav'; if (fav) { if (gSel === 'rest' && !(groups.length && favList().some(noGrp))) gSel = 'all'; if (!$('#side-sort [value="own"]')) enterScope(); } else sortOpts(false);
+  const q = ($('#side-q')?.value || '').trim().toLowerCase(), sk = $('#side-sort').value || 'size', own = sk === 'own' ? new Map(ordOf().map((s, i) => [s, i])) : null, sortBy = own ? (a, b) => (own.get(a) ?? 1e9) - (own.get(b) ?? 1e9) : SORTS[sk] || bySize;
   const hit = s => !q || `${s} ${nameKo(s)} ${fund[s]?.name || ''}`.toLowerCase().includes(q);
   const picking = inSec() && !q, sec = picking ? listSec : null;   // 검색 중에는 업종과 상관없이 모두 찾는다
-  const syms = DATA.symbols.filter(s => hit(s) && (!sec || sec === SEC_ALL || sectorOf(s) === sec) && (filter === 'all' || (filter === 'fav' ? favs.has(s) : filter === 'etf' ? isEtf(s) : filter === 'stock' ? !isEtf(s) : filter === 'reb' ? recentReb(s) : snap[s]?.signal))).sort(sortBy);
+  const syms = DATA.symbols.filter(s => hit(s) && (!sec || sec === SEC_ALL || sectorOf(s) === sec) && (filter === 'all' || (fav ? favs.has(s) && inGSel(s) : filter === 'etf' ? isEtf(s) : filter === 'stock' ? !isEtf(s) : filter === 'reb' ? recentReb(s) : snap[s]?.signal))).sort(sortBy);
   const iv = /^w/.test(sk) ? 'week' : /^m/.test(sk) ? 'month' : 'day', row = s => itemHtml(s, true, false, false, null, iv);
   let html, left = n = cutN(n, syms.length);
-  const byG = filter === 'fav' && groups.length > 0, view = byG ? favView : filter === 'fav' ? favSide : 'all';
-  $('#view-seg [data-view="group"]').hidden = !byG; $('#g-man').hidden = $('#fav-row').hidden = filter !== 'fav';
+  listSyms = syms; $('#fav-row').hidden = !fav;
+  if (fav) $('#g-chips').innerHTML = [['all', '전체'], ...groups.map((g, i) => [i, g.n]), ...(groups.length && favList().some(noGrp) ? [['rest', '그룹 없음']] : [])].map(([k, l]) => `<button class="fchip" type="button" data-gsel="${k}" aria-pressed="${gSel === (typeof k === 'number' ? groups[k] : k)}">${esc(l)}</button>`).join('') + (groups.length ? `<button class="fchip add" type="button" id="g-man" data-gman aria-label="그룹 순서·이름 수정">수정</button>` : `<button class="fchip add" type="button" data-gnew>+ 새 그룹</button>`);
   const more = LFILT.find(x => x[0] === filter), bySec = inSec();
   document.querySelectorAll('.lchips [data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === filter)));
   $('[data-bysec]').setAttribute('aria-pressed', String(bySec));
   $('#f-more').setAttribute('aria-pressed', String(!!more)); $('#f-more').innerHTML = `<span>${more ? more[2] || more[1] : '필터'}</span>${CHEV}`;
-  document.querySelectorAll('#view-seg [data-view]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.view === view)));
-  if (view === 'group') {
-    n = syms.length;
-    html = favGroups().map(g => { const L = syms.filter(s => g.s.includes(s)); if (q && !L.length) return '';
-      const open = q ? true : g.o; return `<div class="gsec">${grpHead(g, open, L.length)}</div>${!open ? '' : L.length ? L.map(row).join('') : grpEmpty(g.i)}`; }).join('');
-  } else if (picking && !sec) { n = syms.length; html = '';
-  } else if (view === 'sector') {
-    const secs = new Map();
-    syms.forEach(s => { const g = sectorOf(s); if (!secs.has(g)) secs.set(g, []); secs.get(g).push(s); });
-    const total = list => list.reduce((a, s) => a + (sizeOf(s) || 0), 0);
-    html = [...secs.entries()]
-      .sort(([ga, la], [gb, lb]) => (ga === 'ETF') - (gb === 'ETF') || total(lb) - total(la))
-      .map(([g, list]) => { if (left <= 0) return ''; const part = list.slice(0, left); left -= part.length;
-        return `<div class="grp"><b>${esc(g)}</b><span>${list.length}종목 · ${eokUsd(total(list))}</span></div>${part.map(row).join('')}`; }).join('');
+  if (picking && !sec) { n = syms.length; html = '';
   } else html = syms.slice(0, n).map(row).join('');
   html += moreBtn(n, syms.length, ' data-lmore="list"');
-  EXPORTS['#slist'] = () => syms.map(s => ({종목: nameKo(s), 티커: s, 업종: sectorOf(s), '시가총액·순자산': eokUsd(sizeOf(s)), 현재가: snap[s]?.close != null ? `$${fmt(snap[s].close)}` : '—', 오늘: pct(snap[s]?.day_chg), '1주': pct(snap[s]?.chg_5d), '1개월': pct(snap[s]?.chg_1m), '내 종목': favs.has(s) ? '예' : '', 그룹: groups.filter(g => g.s.includes(s)).map(g => g.n).join(', ')}));
+  EXPORTS['#slist'] = () => syms.map(s => ({종목: nameKo(s), 티커: s, 업종: sectorOf(s), '시가총액·순자산': eokUsd(sizeOf(s)), 현재가: snap[s]?.close != null ? `$${fmt(snap[s].close)}` : '—', 오늘: pct(snap[s]?.day_chg), '1주': pct(snap[s]?.chg_5d), '1개월': pct(snap[s]?.chg_1m), '관심종목': favs.has(s) ? '예' : '', 그룹: groups.filter(g => g.s.includes(s)).map(g => g.n).join(', ')}));
   const L = $('#slist');
   L.classList.toggle('by-wk', sk === 'wup' || sk === 'wdown');
   L.classList.toggle('by-mo', sk === 'mup' || sk === 'mdown');
@@ -2031,8 +2095,8 @@ function renderList(filter = sideFilter, n = PAGE) {
   $('#sec-head').hidden = !sec;
   if (sec) $('#sec-head').innerHTML = `<button class="sec-x" type="button" data-lsec="">${CHEV_R}<span>업종 전체</span></button><div class="sec-t"><h2>${esc(sec)}</h2><span class="sec-v">${chgSpan(capAvg(syms, {day: 'day_chg', week: 'chg_5d', month: 'chg_1m'}[iv]))}<em>${eokUsd(secCap(sec === SEC_ALL ? syms.filter(s => !isEtf(s)) : syms))}</em></span></div>`;
   $('#list-brd').innerHTML = breadth(syms, {day: 'day_chg', week: 'chg_5d', month: 'chg_1m'}[iv]);
-  L.innerHTML = syms.length || view === 'group' && !q ? `${['', ' l2'].map(c => `<div class="lhead${c}"${c ? ' aria-hidden="true"' : ''}><span>종목</span><span class="lh-sp">${{day: '오늘', week: '1주', month: '1개월'}[iv]} 흐름</span><span>시가총액·순자산</span><span>1주</span><span>1개월</span><span>현재가 · 오늘</span><span></span></div>`).join('')}${html}`
-    : `<div class="empty-q">${q ? `'${esc(q)}' 검색 결과 없음` : filter === 'fav' ? '아직 내 종목이 없습니다. 목록이나 종목 화면의 별표를 누르면 여기에 모입니다.' : '해당 종목 없음'}</div>`;
+  L.innerHTML = syms.length ? `${['', ' l2'].map(c => `<div class="lhead${c}"${c ? ' aria-hidden="true"' : ''}><span>종목</span><span class="lh-sp">${{day: '오늘', week: '1주', month: '1개월'}[iv]} 흐름</span><span>시가총액·순자산</span><span>1주</span><span>1개월</span><span>현재가 · 오늘</span><span></span></div>`).join('')}${html}`
+    : fav && !q && typeof gSel !== 'string' ? grpEmpty(groups.indexOf(gSel)) : `<div class="empty-q">${q ? `'${esc(q)}' 검색 결과 없음` : filter === 'fav' ? '아직 등록한 관심종목이 없습니다. 목록이나 종목 화면의 별표를 누르면 여기에 모입니다.' : '해당 종목 없음'}</div>`;
 }
 
 /* ---------------- 실적 일정 ---------------- */
@@ -2216,11 +2280,11 @@ function briefHtml() {
 const act = (c, attr, ic, name, sub) => `<button class="n-act ${c}" type="button" ${attr}><span class="n-act-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span class="n-act-t"><b>${name}</b><small>${sub}</small></span>${CHEV_R}</button>`;
 const IC_FOLDER = '<path d="M3.500 6.500a2 2 0 0 1 2-2h4l2.200 2.500h6.800a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>', IC_PLUS = '<path d="M12 4.500v15M4.500 12h15"/>';
 function favHtml() {
-  const L = favList().sort(bySize), rows = x => `<div class="fav-l">${x.slice(0, 6).map(s => itemHtml(s, false, true, true)).join('')}</div>`, has = L.length || groups.length;
-  const all = n => `<button class="h-more" type="button" data-go="list" data-setf="fav">${n}개 모두 보기</button>`;
-  const acts = `<div class="n-acts${has ? ' sm' : ' fav-0'}">${act('a1', 'data-gman', IC_FOLDER, groups.length ? '그룹 편집' : '그룹 만들기', '관심종목을 그룹으로 정리해요')}${act('a2', 'data-go="list" data-setf="all"', IC_PLUS, '종목 고르기', '관심종목을 추가해요')}</div>`;
-  return `<section class="h-fav"><div class="h-head"><h2>내 종목</h2><span class="note">${L.length ? `${L.length}종목` : `총 ${DATA.symbols.length}개`}</span></div>
-    ${groups.length ? `<div class="gacc">${favGroups().map(g => `<div class="gsec">${grpHead(g)}${!g.o ? '' : g.s.length ? rows(g.s) + (g.s.length > 6 ? all(g.s.length) : '') : grpEmpty(g.i)}</div>`).join('')}</div>`
+  const L = favSorted(), rows = x => `<div class="fav-l">${x.slice(0, 6).map(s => itemHtml(s, false, true, true)).join('')}</div>`, has = L.length || groups.length;
+  const all = (n, g = 'all') => `<button class="h-more" type="button" data-ggo="${g < 0 ? 'rest' : g}">${n}개 모두 보기</button>`;
+  const acts = `<div class="n-acts${has ? ' sm' : ' fav-0'}">${act('a1', 'data-gman', IC_FOLDER, groups.length ? '순서·이름 수정' : '그룹 만들기', '관심종목을 그룹으로 정리해요')}${act('a2', 'data-go="list" data-setf="all"', IC_PLUS, '종목 고르기', '관심종목을 추가해요')}</div>`;
+  return `<section class="h-fav"><div class="h-head"><h2>그룹 편집</h2><span class="note">${L.length ? `${L.length}종목` : `총 ${DATA.symbols.length}개`}</span></div>
+    ${groups.length ? `<div class="gacc">${favGroups().map(g => `<div class="gsec">${grpHead(g)}${!g.o ? '' : g.s.length ? rows(g.s) + (g.s.length > 6 ? all(g.s.length, g.i) : '') : grpEmpty(g.i)}</div>`).join('')}</div>`
     : L.length ? rows(L) + (L.length > 6 ? all(L.length) : '') : ''}${acts}</section>`;
 }
 function renderHome() {
@@ -4089,8 +4153,6 @@ document.addEventListener('click', ev => {
   if (ls) { if (!ls.dataset.lsec && history.state?.ls) { history.back(); return; } listSec = ls.dataset.lsec || null; go('list'); if (listSec) history.replaceState({...history.state, ls: 1}, ''); renderList(); scrollTo(0, 0); return; }
   const f = ev.target.closest('[data-filter]');
   if (f) { renderList(f.dataset.filter); keepHash(); }
-  const v = ev.target.closest('[data-view]');
-  if (v) { v.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === v))); if (sideFilter === 'fav' && groups.length) favView = v.dataset.view; else favSide = v.dataset.view; renderList(); }
 });
 document.addEventListener('input', ev => {
   if (ev.target.id === 'g-q') { gw.q = ev.target.value; $('#g-rows').innerHTML = grpPickRows(); }
@@ -4116,7 +4178,7 @@ addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {
   if (document.body.dataset.screen === 'market') drawMarket(true);
 }, 150); });
 $('#side-q').addEventListener('input', () => renderList());
-$('#side-sort').addEventListener('change', () => renderList());
+$('#side-sort').addEventListener('change', ev => { if (sideFilter === 'fav') setOwn(ev.target.value === 'own'); renderList(); });
 $('#earn-sort').addEventListener('change', ev => { earnSort = ev.target.value; earnDir = earnSort === 'date' ? 1 : -1; renderEarn(); });
 renderNav(); staleBar();
 const start = decodeURIComponent(location.hash.slice(1)).toUpperCase();
