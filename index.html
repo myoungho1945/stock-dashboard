@@ -1356,6 +1356,37 @@ body { background: var(--page-bg); }
 /* 글자: 제목은 자간을 조금 좁히고, 폰의 글자 확대가 지도 칸 글자를 밀어내지 않게 */
 body { letter-spacing: -0.01em; } h1, h2, h3, .price b, .htile .v, .stile .v { letter-spacing: -0.025em; }
 .map { letter-spacing: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } .map .mt b { text-align: center; white-space: nowrap; } .map .mg-h { line-height: 12px; } .map .mg-h span { white-space: nowrap; }
+/* ---------------- 홈 다가오는 실적발표(간단히) · 종목분석 실적발표일 탭 ---------------- */
+.ei { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; width: 100%; min-height: 72px; padding: var(--space-3) 0; border: 0; border-bottom: var(--line) solid var(--color-border); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ei:last-child, .ei:has(+ .ei.x5) { border-bottom: 0; } .ei.x5 { display: none; }
+.ei .dt { display: grid; place-items: center; height: 44px; border-radius: var(--radius-lg); background: var(--color-surface-alt); font-size: var(--text-sm); font-weight: var(--fw-medium); }
+.ei .nm { display: block; font-size: var(--text-md); font-weight: var(--fw-strong); line-height: 1.4; }
+.ei .in { color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--fw-regular); }
+.ei .in { display: flex; flex-wrap: wrap; line-height: 1.4; } .ei .in i { font-style: normal; white-space: nowrap; } .ei .in i + i::before { content: '·'; margin: 0 var(--space-1); }
+.ei .dd { min-width: 52px; padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); background: var(--color-surface-alt); font-size: var(--text-xs); font-weight: var(--fw-medium); line-height: 1.35; text-align: center; white-space: nowrap; }
+.ei .dd small { display: block; font-size: inherit; font-weight: inherit; }
+.ed-n { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface-alt); }
+.ed-n b { display: block; font-size: var(--text-xl); font-weight: var(--fw-strong); line-height: 1.3; } .ed-n span.k { color: var(--color-text-muted); font-size: var(--text-xs); }
+.ed-n .r { text-align: right; }
+.ed-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); margin: var(--space-4) 0 0; }
+.ed-g.g3 { grid-template-columns: repeat(3, auto); justify-content: space-between; } .ed-g dt { white-space: nowrap; }
+.ed-g dt { color: var(--color-text-muted); font-size: var(--text-xs); } .ed-g dd { margin: var(--space-1) 0 0; font-size: var(--text-lg); font-weight: var(--fw-medium); }
+table.t.ed td small { display: block; color: var(--color-text-muted); font-size: var(--text-2xs); }
+.ed-c > .note { margin: var(--space-3) 0 0; }
+#detail[data-show="ed"] [data-sec]:not([data-sec="ed"]) { display: none; }
+.ed-w { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+@media (max-width: 1100px) { table.t.ed th, table.t.ed td { padding: var(--space-2) 2px; } table.t.ed th { font-size: 13px; letter-spacing: -0.02em; } }
+@media (max-width: 400px) { .ei { grid-template-columns: 54px minmax(0, 1fr) auto; gap: var(--space-2); } #detail .dtabs button[data-dsec] { letter-spacing: -0.03em; } .ed-g dd { font-size: var(--text-md); } }
+@media (min-width: 1101px) {
+  .h-earn .eis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+  .h-earn .ei:nth-child(3) { border-bottom: 0; }
+  .ed-w { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; } .ed-w .ed-h { grid-column: 1 / -1; } .ed-g.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ed-g.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1360px) {
+  .h-earn { display: flex; flex-direction: column; } .h-earn .eis { flex: 1; display: flex; flex-direction: column; } .h-earn .ei { flex: 1 0 auto; max-height: 132px; } .ei.x5 { display: grid; }
+  .h-earn .ei:nth-child(3), .ei:has(+ .ei.x5) { border-bottom: var(--line) solid var(--color-border); }
+}
+.ed-w > .card { margin: 0; }
 </style>
 </head>
 <body>
@@ -1978,6 +2009,49 @@ function erow(s) {
     <span class="dbadge">${est ? '<small>예상</small>' : ''}${n === 0 ? 'D-Day' : `D-${n}`}</span>
   </button>`;
 }
+/* 홈의 다가오는 실적발표: 날짜·종목·업종·D-day만. 나머지 값은 종목분석의 실적발표일 탭에 둔다 */
+function earnMini(s, i) {
+  const e = fund[s].earnings, n = dTo(e.next_date), t = ymdw(e.next_date), est = e.next_is_estimate !== false;
+  return `<button class="ei${i > 3 ? ' x5' : ''}" type="button" data-sym="${esc(s)}" data-ds="ed" aria-label="${esc(nameKo(s))} ${t.m}월 ${t.d}일 실적발표${est ? ' 예상' : ''}">
+    <span class="dt">${e.next_date.slice(5).replace('-', '.')}</span>
+    <span><span class="nm">${esc(nameKo(s))}</span><span class="in">${[esc(s), mcapOf(s) != null ? eokUsd(mcapOf(s)) : '', esc(sectorOf(s))].filter(Boolean).map(x => `<i>${x}</i>`).join('')}</span></span>
+    <span class="dd">${est ? '<small>예상</small>' : ''}${n === 0 ? 'D-Day' : `D-${n}`}</span></button>`;
+}
+/* ---------------- 종목분석 실적발표일 탭 ---------------- */
+/* 발표일의 종가 등락률. 장 마감(16시) 뒤나 휴장일에 발표하면 다음 거래일(next)에 반영된다. 자료를 만들 때 쓰는 screens.earnings_move 와 같은 계산 */
+function edMove(c, at) {
+  const day = at.slice(0, 10), k = c.dates.findIndex(d => d >= day);
+  if (k < 1) return null;
+  const chg = i => i < c.close.length && c.close[i] != null && c.close[i - 1] ? (c.close[i] / c.close[i - 1] - 1) * 100 : null, open = c.dates[k] === day, after = +at.slice(11, 13) >= 16;
+  return {day: open ? chg(k) : null, closed: !open, ...(after || !open ? {next: chg(open ? k + 1 : k)} : {})};
+}
+const edSpan = v => v == null ? '—' : `<span class="${cls(+v.toFixed(2))}">${pct(+v.toFixed(2))}</span>`;
+/* Yahoo 가 EPS 통화를 주지 않는 종목은 기호 없이 */
+const epsTxt2 = (v, f) => { const c = f.estimates?.eps_currency, t = epsTxt(v, c || 'USD'); return c ? t : t.replace('$', ''); };
+const ymd2 = d => d.slice(2).replaceAll('-', '.');
+function earnTab(sym) {
+  const f = fund[sym] || {}, e = f.earnings || {}, s = snap[sym] || {}, m = e.move, h = e.history?.[0], n = e.next_date ? dTo(e.next_date) : null, t = e.next_date ? ymdw(e.next_date) : null, est = e.next_is_estimate !== false;
+  const up = n != null && n >= 0, ld = m?.date || h?.date, l = ld ? ymdw(ld) : null, when = m ? m.after ? '장 마감 후' : 'next' in m ? '휴장일' : '장 마감 전' : '';
+  return `<div class="ed-w" data-sec="ed">
+  <section class="card ed-c"><div class="card-head"><h2>다음 실적발표</h2></div>
+    ${up ? `<div class="ed-n"><div><span class="k">${t.y}년</span><b>${t.m}월 ${t.d}일 (${t.w})</b></div><div class="r"><span class="k">${est ? '예상일' : '확정'}</span><b>${n === 0 ? 'D-Day' : `D-${n}`}</b></div></div>` : '<div class="empty">다음 발표일이 아직 나오지 않음</div>'}
+    <dl class="ed-g g4"><div><dt>현재가</dt><dd>${s.close != null ? `$${fmt(s.close)}` : '—'}</dd></div><div><dt>분기말 대비</dt><dd>${edSpan(s.chg_q)}</dd></div>
+    ${up ? `<div><dt>EPS 예상</dt><dd>${e.next_eps_estimate == null ? '—' : negWrap(e.next_eps_estimate, epsTxt2(e.next_eps_estimate, f))}</dd></div><div><dt>매출 예상</dt><dd>${negWrap(e.next_revenue_estimate, money(e.next_revenue_estimate, revCur(f)))}</dd></div>` : ''}</dl>
+    ${s.q_date ? `<p class="note">분기말 = ${esc(s.q_date)} 종가</p>` : ''}</section>
+  <section class="card ed-c"><div class="card-head"><h2>지난 실적발표</h2></div>
+    ${l ? `<div class="ed-n"><div><span class="k">${l.y}년</span><b>${l.m}월 ${l.d}일 (${l.w})</b></div>${when ? `<div class="r"><span class="k">발표 시각</span><b>${when}</b></div>` : ''}</div>
+    <dl class="ed-g g3"><div><dt>발표 당일</dt><dd>${m ? m.day == null ? '<span class="muted">휴장</span>' : edSpan(m.day) : '—'}</dd></div><div><dt>다음 장</dt><dd>${m && 'next' in m ? edSpan(m.next) : '—'}</dd></div><div><dt>직전 서프라이즈</dt><dd>${h?.surprise_pct == null ? '—' : `<span class="${cls(h.surprise_pct)}">${pct(h.surprise_pct, 1)}</span>`}</dd></div></dl>` : '<div class="empty">Yahoo에 최근 발표 기록이 없음</div>'}</section>
+  ${(f.estimates?.eps || []).some(r => r.actual != null) ? '<section class="card ed-c ed-h"><div class="card-head"><h2>발표일별 주가 반응</h2></div><div id="ed-t"></div><p class="note">장 마감 후 발표는 다음 장에 결과가 반영됩니다</p></section>' : ''}</div>`;
+}
+/* 최근 8번 발표의 EPS와 주가 반응. 주가는 일봉 차트 파일에서 계산하므로 탭을 열 때 불러온다 */
+function drawEd(sym) {
+  const el = $('#ed-t'); if (!el) return;
+  const f = fund[sym], rows = (f.estimates?.eps || []).filter(r => r.actual != null).slice(-8).reverse(), c = DATA.charts[sym], lm = f.earnings?.move;
+  if (!rows.length) { el.replaceChildren(); return; }
+  const mv = rows.map((r, i) => i === 0 && lm?.date === r.date ? {...lm, closed: lm.day == null} : c && r.at ? edMove(c, r.at) : null);
+  el.innerHTML = `<table class="t ed"><thead><tr><th>발표일</th><th>EPS<br>발표/예상</th><th>서프라이즈</th><th>당일</th><th>다음 장</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${ymd2(r.date)}</td><td>${negWrap(r.actual, epsTxt2(r.actual, f))}<small>${epsTxt2(r.estimate, f)}</small></td><td>${r.surprise_pct == null ? '—' : `<span class="${cls(r.surprise_pct)}">${pct(r.surprise_pct, 1)}</span>`}</td><td>${mv[i]?.closed ? '<span class="muted">휴장</span>' : edSpan(mv[i]?.day)}</td><td>${mv[i] && 'next' in mv[i] ? edSpan(mv[i].next) : '—'}</td></tr>`).join('')}</tbody></table>`;
+  if (!c && chartSet.has(sym) && !chartFail[sym]) loadChart(sym).then(() => { if (current === sym) drawEd(sym); }, () => { chartFail[sym] = true; });
+}
 let earnWk = null, earnWin = 'all', earnN = PAGE, earnSort = 'date', earnDir = 1;
 /* 정렬 기준. 발표일은 가까운 날부터, 나머지는 높은 값부터 시작하고 값이 없는 종목은 맨 뒤 */
 const EARN_S = {date: ['발표일', s => Date.parse(fund[s].earnings.next_date)], q: ['분기말 대비', s => snap[s]?.chg_q], day: ['발표 당일', s => fund[s].earnings.move?.day], sp: ['직전 서프라이즈', s => fund[s].earnings.history?.[0]?.surprise_pct]};
@@ -2120,7 +2194,7 @@ function renderHome() {
   const mkey = {day: 'day_chg', week: 'chg_5d', month: 'chg_1m'}[multiIv];
   const mem = Object.fromEntries(sigMembers().map(r => [r.symbol, r])), mrows = Object.keys(mem).filter(s => snap[s]?.[mkey] != null).sort(byKey(mkey, multiMv === 'up' ? 1 : -1)).slice(0, 5);
   const seg = (attr, cur, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button type="button" ${attr}="${v}" aria-pressed="${cur === v}">${t}</button>`).join('')}</div>`;
-  const earn = upcoming().slice(0, 4);
+  const earn = upcoming().slice(0, 5);
   $('#s-home').innerHTML = `
   <div class="ph"><h1>미국주식 한눈에</h1><p>${esc(DATA.as_of)} 미국장 마감 기준</p></div>
   <div class="home">
@@ -2138,7 +2212,7 @@ function renderHome() {
       </section>
       <section class="h-earn">
         <div class="h-head"><h2>다가오는 실적발표</h2><button class="h-more" type="button" data-go="earn">일정 보기</button></div>
-        ${earn.length ? `<div class="erows">${earn.map(erow).join('')}</div>` : '<div class="empty">예정된 발표 없음</div>'}
+        ${earn.length ? `<div class="eis">${earn.map(earnMini).join('')}</div>` : '<div class="empty">예정된 발표 없음</div>'}
       </section>
       <section class="h-mlist">
         <div class="h-head"><h2>시그널 2개 이상 중복</h2><button class="h-more" type="button" data-go="signal" data-panel="p-multi">전체 ${S.multi}종목 보기</button></div>
@@ -2147,7 +2221,7 @@ function renderHome() {
       </section>
     </div>
   </div>
-  <div class="h-foot"><div><button class="term" type="button" data-term="all">용어 설명 모아 보기</button><p>시세·재무·애널리스트 의견은 Yahoo Finance 자료(지연 시세)입니다. 1주 등락은 최근 5거래일, 1개월 등락은 최근 21거래일 종가 대비, 지난 발표 당일의 '다음 장'은 장 마감 후 발표가 반영되는 다음 거래일 등락률, D-day는 ${esc(TODAY)} 기준(미국 동부시간)이며 실제 발표일은 바뀔 수 있습니다. 투자 권유가 아닌 참고 자료입니다. 화면 생성 ${esc(DATA.generated_at)}</p></div></div>`;
+  <div class="h-foot"><div><button class="term" type="button" data-term="all">용어 설명 모아 보기</button><p>시세·재무·애널리스트 의견은 Yahoo Finance 자료(지연 시세)입니다. 1주 등락은 최근 5거래일, 1개월 등락은 최근 21거래일 종가 대비, D-day는 ${esc(TODAY)} 기준(미국 동부시간)이며 실제 발표일은 바뀔 수 있습니다. 투자 권유가 아닌 참고 자료입니다. 화면 생성 ${esc(DATA.generated_at)}</p></div></div>`;
 }
 
 /* ---------------- 시장지표: 지수·금리·유가 · 마켓맵 · 상대강도 ---------------- */
@@ -3379,7 +3453,7 @@ function selectStock(sym) {
       return [`${a}일·${b}일 평균가`, v == null ? '<b>—</b>' : `<b class="${v ? 'up' : 'down'}" title="${v ? '정배열' : '역배열'}: ${a}일 평균가가 ${b}일 평균가보다 ${v ? '위' : '아래'}">${v ? '상승 배열' : '하락 배열'}</b>`]; }),
   ];
   /* 주식은 투자 지표를 실적·재무 탭 안에, 실적이 없는 ETF는 따로 */
-  const secs = etf ? [['ov', '개요'], ['ind', '투자지표'], ['opt', '옵션']] : [['ov', '개요'], ['fin', '실적·재무'], ['opt', '옵션']];
+  const secs = etf ? [['ov', '개요'], ['ind', '투자지표'], ['opt', '옵션']] : [['ov', '개요'], ['fin', '실적·재무'], ['opt', '옵션'], ['ed', '실적발표일']];
   dsec = etf && dsec === 'fin' ? 'ind' : !etf && dsec === 'ind' ? 'fin' : dsec;
   if (!secs.some(([k]) => k === dsec)) dsec = 'ov';
   const opts = [...DATA.symbols].sort(bySize).map(x => `<option value="${esc(x)}"${x === sym ? ' selected' : ''}>${esc(x)} · ${esc(nameKo(x))}</option>`).join('');
@@ -3456,7 +3530,8 @@ function selectStock(sym) {
     </div>
     ${etf ? '' : `<p class="note m-basis">${metricBasis(f, m)}</p>`}
   </section>
-  ${tagSec(optionsCard(sym), 'opt')}`;
+  ${tagSec(optionsCard(sym), 'opt')}
+  ${etf ? '' : earnTab(sym)}`;
   $('#detail').dataset.show = dsec;
   heroObs?.disconnect(); heroObs?.observe($('#detail .hero'));
   if (chartSet.has(sym)) {
@@ -3718,7 +3793,7 @@ const ICON = {home: '<path d="M4 10.5 12 4l8 6.5V20H14v-6h-4v6H4z"/>',
 const svgI = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const tossOn = () => !/미연결/.test(DATA.toss_status || '미연결');
 const isM = () => matchMedia('(max-width: 1100px)').matches;
-let sigPanel = 'p-signal', dsec = 'ov', backTo = 'list';
+let sigPanel = 'p-signal', dsec = 'ov', dsAuto = false, backTo = 'list';
 /* 화면·시그널 탭은 처음 열 때 한 번만 그린다 */
 const PANEL_DRAW = {'p-signal': renderSignals, 'p-reb': renderRebound, 'p-disp': renderDisparity, 'p-cross': renderCross, 'p-call': renderCall, 'p-multi': renderMulti, 'p-opt': renderOptions};
 const heroObs = 'IntersectionObserver' in window ? new IntersectionObserver(([en]) => $('#topbar').classList.toggle('titled', !en.isIntersecting && document.body.dataset.screen === 'stock'), {rootMargin: '-56px 0px 0px 0px'}) : null;
@@ -3735,6 +3810,7 @@ function refreshDetail() {
   if (!current) return;
   if (dsec === 'ov') { if (chartSet.has(current)) drawPrice(); drawIntraVol(current); }
   if (dsec === 'fin' && $('#profit-seg')) { renderProfit(current, $('#profit-seg [aria-pressed="true"]').dataset.v); renderEstimate(current, $('#est-seg [aria-pressed="true"]').dataset.v); }
+  if (dsec === 'ed') drawEd(current);
 }
 /* 머리글: 회사명이 잘리면 가격을 빼고, 그래도 길면 티커로 쓴다 */
 function fitTop() {
@@ -3813,7 +3889,7 @@ document.addEventListener('click', ev => {
   const mt = ev.target.closest('[data-mktab]');
   if (mt) { showScreen('market', mt.dataset.mktab); history.replaceState(history.state, '', `#${screenHash('market')}`); return; }
   const ds = ev.target.closest('[data-dsec]');
-  if (ds) { dsec = ds.dataset.dsec; $('#detail').dataset.show = dsec;
+  if (ds) { dsAuto = false; dsec = ds.dataset.dsec; $('#detail').dataset.show = dsec;
     document.querySelectorAll('[data-dsec]').forEach(x => x.setAttribute('aria-selected', String(x === ds))); refreshDetail();
     const top = $('#detail .dtabs').getBoundingClientRect().top + scrollY - $('#topbar').offsetHeight; if (scrollY > top) scrollTo(0, top); return; }
   if (ev.target.closest('#m-back, [data-back]')) { if (history.state?.app) history.back(); else go(backTo); return; }
@@ -3841,7 +3917,7 @@ document.addEventListener('click', ev => {
   if (ex) { ex.setAttribute('aria-pressed', String($('#s-earn').classList.toggle('xt-on'))); return; }
   if (ev.target.closest('#earn-dir')) { earnDir = -earnDir; renderEarn(); return; }
   const b = ev.target.closest('[data-sym]');
-  if (b) { if (b.dataset.sym === current && document.body.dataset.screen === 'stock') return; selectStock(b.dataset.sym); go('stock'); return; }
+  if (b) { if (b.dataset.sym === current && document.body.dataset.screen === 'stock') return; if (b.dataset.ds) { dsec = b.dataset.ds; dsAuto = true; } else if (dsAuto) { dsec = 'ov'; dsAuto = false; } selectStock(b.dataset.sym); go('stock'); return; }
   const fm = ev.target.closest('#f-more');
   if (fm) { openFilter(fm); return; }
   const lf = ev.target.closest('[data-lf]');
