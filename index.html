@@ -1230,7 +1230,7 @@ table.t tbody tr[data-sym] { cursor: pointer; }
   #detail .ov-chart { padding-top: var(--space-2); order: 1; } #detail .ov-quote { order: 2; } #detail .ov-peer { order: 3; } #detail .ov-ivol { order: 4; } #detail .ov-flow { order: 5; } #detail .ov-tgt { order: 6; } #detail .ov-opt { order: 7; } #detail .ov-info { order: 8; } #detail .ov-ins { order: 9; } #detail .ov-co { order: 10; }
   #detail .dtabs { margin-bottom: 0; }
   /* 관심종목 */
-  #s-list .ltools .lchips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .ltools { gap: var(--space-2); margin-bottom: 0; } #s-list .ph { margin-bottom: var(--space-4); }
+  #s-list .ltools .lchips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .ltools { gap: var(--space-2); margin-bottom: 0; } #s-list .ph { margin-bottom: var(--space-4); }
   .lbar .side-sort { border: 0; padding: 0; background: none; text-align: right; max-width: 60%; }
   .ekv span { font-size: 14px; } .ekv b { font-size: 15px; } .ekv span, .ekv b { letter-spacing: -0.03em; }
   .cardmode table.mcards td.pcc { display: none; } #detail .ov-quote .quote { align-items: start; }
@@ -1401,6 +1401,16 @@ table.dq td { padding: 0 var(--space-1); height: 48px; white-space: nowrap; } ta
   .zoom-ctrl [data-pc="iv"] { flex: 3 1 0; } .zoom-ctrl [data-pc="mode"] { flex: 2 1 0; } .zoom-ctrl [data-pc="days"] { order: 3; flex: 1 0 100%; }
   .zoom .legend { flex-wrap: wrap; overflow: visible; }
 }
+/* ---------- 관심종목 업종별: 업종 단추 ---------- */
+.sec-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: var(--space-3); margin-top: var(--space-3); } .sec-tiles[hidden], .sec-head[hidden], .list[hidden] { display: none; }
+.sec-b { appearance: none; border: 0; display: grid; gap: var(--space-1); min-width: 0; padding: var(--space-4); border-radius: var(--radius-xl); background: var(--color-surface); box-shadow: var(--shadow-card); color: var(--color-text); font: inherit; text-align: left; cursor: pointer; }
+.sec-b:hover { background: var(--color-surface-alt); } .sec-b:active { transform: scale(.98); }
+.sb-n { font-size: var(--text-md); font-weight: var(--fw-medium); white-space: nowrap; letter-spacing: -0.02em; } .sb-s { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--text-sm); white-space: nowrap; } .sb-s em { font-style: normal; color: var(--color-text-muted); }
+.sec-head { margin-bottom: var(--space-4); } .sec-t { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); padding: 0 var(--space-1); } .sec-t h2 { margin: 0; font-size: var(--text-xl); }
+.sec-v { display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; } .sec-v > span { font-weight: var(--fw-medium); } .sec-v em { font-style: normal; font-size: var(--text-sm); color: var(--color-text-muted); }
+.sec-x { appearance: none; border: 0; background: none; display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; padding: 0 var(--space-2) 0 0; font: inherit; font-size: var(--text-sm); color: var(--color-text-muted); cursor: pointer; } .sec-x svg { width: 18px; height: 18px; transform: rotate(180deg); } .sec-x:hover { color: var(--color-text); }
+.sec-all { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-3); } .sec-all .sb-s { grid-row: 2; justify-content: flex-start; gap: var(--space-3); } .sec-all .n-chev { grid-area: 1 / 2 / 3 / 3; width: 20px; height: 20px; color: var(--color-text-muted); }
+@media (max-width: 700px) { .sec-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); } .sec-b { padding: var(--space-3) var(--space-4); } .sec-b:last-child:nth-child(even) { grid-column: 1 / -1; } .sec-head { margin: var(--space-2) 0; } }
 </style>
 </head>
 <body>
@@ -1424,13 +1434,12 @@ table.dq td { padding: 0 var(--space-1); height: 48px; white-space: nowrap; } ta
       <section class="screen" id="s-home"></section>
 
       <section class="screen" id="s-list">
-        <div class="ph"><h1>관심종목</h1><p id="list-sub"></p></div>
+        <div class="ph"><h1>전체종목</h1><p id="list-sub"></p></div>
         <div class="ltools">
           <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input class="side-search" id="side-q" type="search" placeholder="종목명 또는 티커 검색" aria-label="종목 검색" autocomplete="off"></div>
           <div class="chipbar lchips" role="group" aria-label="목록 필터">
             <button class="fchip" type="button" aria-pressed="false" data-filter="fav">내 종목</button>
-            <button class="fchip" type="button" aria-pressed="true" data-filter="all">전체</button>
-            <button class="fchip" type="button" aria-pressed="false" data-bysec>업종별</button>
+            <button class="fchip" type="button" aria-pressed="true" data-bysec>업종별</button>
             <button class="fchip" type="button" aria-pressed="false" id="f-more" aria-haspopup="menu" aria-expanded="false"></button>
           </div>
           <div class="side-row" id="fav-row" hidden>
@@ -1442,9 +1451,11 @@ table.dq td { padding: 0 var(--space-1); height: 48px; white-space: nowrap; } ta
             <button class="linkbtn" type="button" id="g-man" data-gman hidden>그룹 편집</button>
           </div>
         </div>
+        <div class="sec-head" id="sec-head" hidden></div>
         <div id="list-brd"></div>
         <div class="lbar"><div class="lcount" id="list-count"></div><select class="side-sort" id="side-sort" aria-label="정렬"></select></div>
-        <nav class="list" id="slist" aria-label="관심종목 목록"></nav>
+        <div class="sec-tiles" id="sec-tiles" role="group" aria-label="업종 고르기" hidden></div>
+        <nav class="list" id="slist" aria-label="전체종목 목록"></nav>
       </section>
 
       <section class="screen" id="s-stock"><div class="detail" id="detail"></div></section>
@@ -1748,7 +1759,8 @@ const sizeOf = s => {
 };
 /* 주식은 시가총액 순, ETF(순자산)는 주식 뒤에 따로 */
 const bySize = (a, b) => isEtf(a) - isEtf(b) || (sizeOf(b) ?? -1) - (sizeOf(a) ?? -1);
-let sideView = 'all', sideFilter = 'all';
+let favSide = 'all', sideFilter = 'all', listSec = null;   // sideFilter 'all' = 업종별 화면. listSec: 업종별에서 고른 업종 (null = 업종 단추 화면, SEC_ALL = 전체 종목)
+const SEC_ALL = '전체 종목';
 /* 긴 목록은 20개 먼저, '더 보기'마다 40개씩 */
 const PAGE = 20, PAGE_MORE = 40;
 const cutN = (n, all) => all <= n + 10 ? all : n;   // 10개 이하만 남으면 마저 보여 준다
@@ -1966,17 +1978,32 @@ const drawn = new Set(), once = (k, f) => { if (!drawn.has(k)) { drawn.add(k); f
 let detailFor = null;   // 종목 화면에 그려 둔 종목
 let listN = PAGE;
 const LFILT = [['stock', '주식'], ['etf', 'ETF'], ['signal', '오늘 신호', '신호'], ['reb', '바닥 반등', '반등']];   // '필터' 시트에 들어가는 조건
+/* 업종별: 업종 단추를 펼쳐 놓고, 누르면 그 업종 종목만 본다. 등락률은 마켓맵과 같은 시가총액 가중 */
+const secMap = () => { const m = new Map(); DATA.symbols.forEach(s => { const g = sectorOf(s); if (!m.has(g)) m.set(g, []); m.get(g).push(s); }); return m; };
+const secCap = L => L.reduce((a, s) => a + (sizeOf(s) || 0), 0);
+function secTiles(sk, iv) {
+  const k = {day: 'day_chg', week: 'chg_5d', month: 'chg_1m'}[iv], L = [...secMap()].map(([g, s]) => ({g, s, v: capAvg(s, k), w: secCap(s)}));
+  const by = {name: (a, b) => a.g.localeCompare(b.g, 'ko'), size: (a, b) => b.w - a.w}[sk] || ((a, b) => (/up$/.test(sk) ? 1 : -1) * (b.v - a.v));
+  L.sort((a, b) => (a.g === 'ETF') - (b.g === 'ETF') || by(a, b));
+  const all = DATA.symbols;
+  return `<button class="sec-b sec-all" type="button" data-lsec="${SEC_ALL}"><span class="sb-n">${SEC_ALL}</span><span class="sb-s"><em>${all.length}종목</em>${chgSpan(capAvg(all, k))}</span>${CHEV_R}</button>` + L.map(x => `<button class="sec-b" type="button" data-lsec="${esc(x.g)}"><span class="sb-n">${esc(x.g)}</span><span class="sb-s"><em>${x.s.length}종목</em>${chgSpan(x.v)}</span></button>`).join('');
+}
+const inSec = () => sideFilter === 'all';
+/* 주소에 업종을 남겨 뒤로 가기가 업종 단추 화면으로 돌아오게 한다 */
+const listHash = () => !inSec() ? `list-${sideFilter}` : listSec === SEC_ALL ? 'list-all' : listSec ? `list-${encodeURIComponent(listSec)}` : 'list';
+const keepHash = () => history.replaceState({...history.state}, '', `#${listHash()}`);
 function renderList(filter = sideFilter, n = PAGE) {
   sideFilter = filter; listN = n; drawn.add('list');
   const q = ($('#side-q')?.value || '').trim().toLowerCase(), sk = $('#side-sort').value || 'size', sortBy = SORTS[sk] || bySize;
   const hit = s => !q || `${s} ${nameKo(s)} ${fund[s]?.name || ''}`.toLowerCase().includes(q);
-  const syms = DATA.symbols.filter(s => hit(s) && (filter === 'all' || (filter === 'fav' ? favs.has(s) : filter === 'etf' ? isEtf(s) : filter === 'stock' ? !isEtf(s) : filter === 'reb' ? recentReb(s) : snap[s]?.signal))).sort(sortBy);
+  const picking = inSec() && !q, sec = picking ? listSec : null;   // 검색 중에는 업종과 상관없이 모두 찾는다
+  const syms = DATA.symbols.filter(s => hit(s) && (!sec || sec === SEC_ALL || sectorOf(s) === sec) && (filter === 'all' || (filter === 'fav' ? favs.has(s) : filter === 'etf' ? isEtf(s) : filter === 'stock' ? !isEtf(s) : filter === 'reb' ? recentReb(s) : snap[s]?.signal))).sort(sortBy);
   const iv = /^w/.test(sk) ? 'week' : /^m/.test(sk) ? 'month' : 'day', row = s => itemHtml(s, true, false, false, null, iv);
   let html, left = n = cutN(n, syms.length);
-  const byG = filter === 'fav' && groups.length > 0, view = byG ? favView : sideView;
+  const byG = filter === 'fav' && groups.length > 0, view = byG ? favView : filter === 'fav' ? favSide : 'all';
   $('#view-seg [data-view="group"]').hidden = !byG; $('#g-man').hidden = $('#fav-row').hidden = filter !== 'fav';
-  const more = LFILT.find(x => x[0] === filter), bySec = filter !== 'fav' && sideView === 'sector';
-  document.querySelectorAll('.lchips [data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === filter && !bySec)));
+  const more = LFILT.find(x => x[0] === filter), bySec = inSec();
+  document.querySelectorAll('.lchips [data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === filter)));
   $('[data-bysec]').setAttribute('aria-pressed', String(bySec));
   $('#f-more').setAttribute('aria-pressed', String(!!more)); $('#f-more').innerHTML = `<span>${more ? more[2] || more[1] : '필터'}</span>${CHEV}`;
   document.querySelectorAll('#view-seg [data-view]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.view === view)));
@@ -1984,6 +2011,7 @@ function renderList(filter = sideFilter, n = PAGE) {
     n = syms.length;
     html = favGroups().map(g => { const L = syms.filter(s => g.s.includes(s)); if (q && !L.length) return '';
       const open = q ? true : g.o; return `<div class="gsec">${grpHead(g, open, L.length)}</div>${!open ? '' : L.length ? L.map(row).join('') : grpEmpty(g.i)}`; }).join('');
+  } else if (picking && !sec) { n = syms.length; html = '';
   } else if (view === 'sector') {
     const secs = new Map();
     syms.forEach(s => { const g = sectorOf(s); if (!secs.has(g)) secs.set(g, []); secs.get(g).push(s); });
@@ -1998,7 +2026,10 @@ function renderList(filter = sideFilter, n = PAGE) {
   const L = $('#slist');
   L.classList.toggle('by-wk', sk === 'wup' || sk === 'wdown');
   L.classList.toggle('by-mo', sk === 'mup' || sk === 'mdown');
-  $('#list-count').innerHTML = `${syms.length}개 종목`;
+  $('#list-count').innerHTML = picking && !sec ? `${secMap().size}개 업종 · ${{day: '오늘', week: '1주', month: '1개월'}[iv]} 등락률` : `${syms.length}개 종목`;
+  L.hidden = picking && !sec; $('#sec-tiles').hidden = !L.hidden; if (L.hidden) $('#sec-tiles').innerHTML = secTiles(sk, iv);
+  $('#sec-head').hidden = !sec;
+  if (sec) $('#sec-head').innerHTML = `<button class="sec-x" type="button" data-lsec="">${CHEV_R}<span>업종 전체</span></button><div class="sec-t"><h2>${esc(sec)}</h2><span class="sec-v">${chgSpan(capAvg(syms, {day: 'day_chg', week: 'chg_5d', month: 'chg_1m'}[iv]))}<em>${eokUsd(secCap(sec === SEC_ALL ? syms.filter(s => !isEtf(s)) : syms))}</em></span></div>`;
   $('#list-brd').innerHTML = breadth(syms, {day: 'day_chg', week: 'chg_5d', month: 'chg_1m'}[iv]);
   L.innerHTML = syms.length || view === 'group' && !q ? `${['', ' l2'].map(c => `<div class="lhead${c}"${c ? ' aria-hidden="true"' : ''}><span>종목</span><span class="lh-sp">${{day: '오늘', week: '1주', month: '1개월'}[iv]} 흐름</span><span>시가총액·순자산</span><span>1주</span><span>1개월</span><span>현재가 · 오늘</span><span></span></div>`).join('')}${html}`
     : `<div class="empty-q">${q ? `'${esc(q)}' 검색 결과 없음` : filter === 'fav' ? '아직 내 종목이 없습니다. 목록이나 종목 화면의 별표를 누르면 여기에 모입니다.' : '해당 종목 없음'}</div>`;
@@ -2179,7 +2210,7 @@ function briefHtml() {
   const last22 = (o, k) => (o?.dates?.at(-1) === DATA.as_of ? o.v?.[k] || [] : []).filter(v => v != null).slice(-22);
   const bm = (k, v, a, d) => `<span class="n-mk"><span class="k">${k}</span><b>${v}</b>${miniV(a, d)}</span>`;
   const mk = `<button class="n-mks" type="button" data-go="market" data-panel="idx" aria-label="시장지표 보기">${bm('S&amp;P 500', chgSpan(idx('SPY')), last22(MAC.idx, 'VOO'), idx('SPY'))}${bm('NASDAQ 100', chgSpan(idx('QQQ')), last22(MAC.idx, 'QQQ'), idx('QQQ'))}${bm('VIX', vx != null ? `${fmt(vx, 1)} <small>${chgSpan(vc)}</small>` : '—', last22(MAC.vix, 'VIX'), vc)}${['IGV', 'XLV', 'SOXX'].map(k => bm(k, chgSpan(etf(k)), last22(MAC.sec, k), etf(k))).join('')}</button>
-    <button class="n-brdb" type="button" data-go="list" data-setf="all" aria-label="관심종목 보기"><span class="k">관심종목 ${D.length}개</span>${breadth(DATA.symbols.filter(s => etf(s) != null))}</button>`;
+    <button class="n-brdb" type="button" data-go="list" data-setf="all" aria-label="전체종목 보기"><span class="k">관심종목 ${D.length}개</span>${breadth(DATA.symbols.filter(s => etf(s) != null))}</button>`;
   return `<section class="brief"><div class="h-head"><h2>오늘 요약</h2></div>${mk}</section>`;
 }
 const act = (c, attr, ic, name, sub) => `<button class="n-act ${c}" type="button" ${attr}><span class="n-act-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span class="n-act-t"><b>${name}</b><small>${sub}</small></span>${CHEV_R}</button>`;
@@ -3579,7 +3610,7 @@ function selectStock(sym) {
   const opts = [...DATA.symbols].sort(bySize).map(x => `<option value="${esc(x)}"${x === sym ? ' selected' : ''}>${esc(x)} · ${esc(nameKo(x))}</option>`).join('');
   const tagSec = (html, k) => html.replace('<section class="card"', `<section class="card" data-sec="${k}"`);
   $('#detail').innerHTML = `
-  <div class="dhead"><button class="back" type="button" data-back>‹ ${CRUMB[backTo] || '관심종목'}</button>
+  <div class="dhead"><button class="back" type="button" data-back>‹ ${CRUMB[backTo] || CRUMB.list}</button>
     <label class="pick">분석할 종목<select id="pick">${opts}</select></label></div>
   <section class="hero hero2">
     <div>
@@ -3904,7 +3935,7 @@ function renderFundamentals() {
 }
 
 /* ---------------- 화면 이동 (PC·휴대폰 공통: 홈 · 관심종목 · 종목분석 · 시장지표 · 시그널 · 실적 일정) ---------------- */
-const CRUMB = {home: '홈', list: '관심종목', stock: '종목분석', market: '시장지표', signal: '시그널', earn: '실적 일정'};
+const CRUMB = {home: '홈', list: '전체종목', stock: '종목분석', market: '시장지표', signal: '시그널', earn: '실적 일정'};
 const ICON = {home: '<path d="M4 10.5 12 4l8 6.5V20H14v-6h-4v6H4z"/>',
   list: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
   stock: '<path d="M4 4v16h16"/><path d="m7 15 4-4 3 3 5-6"/>',
@@ -3962,7 +3993,7 @@ function showScreen(scr, panel) {
   scrollTo(0, 0);
   if (scr === 'signal') $(`#stiles [data-sig="${sigPanel}"]`)?.scrollIntoView({block: 'nearest', inline: 'nearest'});
 }
-const screenHash = scr => scr === 'stock' ? current : scr === 'signal' ? `signal-${sigPanel.slice(2)}` : scr === 'market' && mkTab !== MK0 ? `market-${mkTab}` : scr;
+const screenHash = scr => scr === 'list' ? listHash() : scr === 'stock' ? current : scr === 'signal' ? `signal-${sigPanel.slice(2)}` : scr === 'market' && mkTab !== MK0 ? `market-${mkTab}` : scr;
 function go(scr, panel) {
   const prev = document.body.dataset.screen;
   history.replaceState({...history.state, y: Math.round(scrollY)}, '');
@@ -3977,7 +4008,13 @@ function route(hash) {
   if (k === 'stock') { showScreen('stock'); return; }
   if (k.startsWith('signal')) { showScreen('signal', `p-${k.split('-')[1] || 'signal'}`); return; }
   if (k.startsWith('market')) { const t = k.split('-')[1]; showScreen('market', MK_TABS.some(x => x[0] === t) ? t : MK0); return; }
-  showScreen(['home', 'list', 'earn'].includes(k) ? k : 'home');
+  if (k.startsWith('list')) {
+    const g = k.slice(5), was = listHash();
+    sideFilter = g === 'fav' || LFILT.some(x => x[0] === g) ? g : 'all'; if (inSec()) listSec = g === 'all' ? SEC_ALL : secMap().has(g) ? g : null;
+    if (was !== listHash() || !drawn.has('list')) renderList();
+    showScreen('list'); return;
+  }
+  showScreen(['home', 'earn'].includes(k) ? k : 'home');
 }
 addEventListener('popstate', () => { if (skipPop) { skipPop = false; return; } if (closeDaily() || closeZoom()) return; closeTerm(); closeGrp(); route(location.hash); if (history.state?.y) scrollTo(0, history.state.y); });
 document.addEventListener('click', ev => {
@@ -4008,7 +4045,7 @@ document.addEventListener('click', ev => {
   if (more) { const box = more.closest('.chips'); box.classList.toggle('open'); more.textContent = box.classList.contains('open') ? '접기' : more.dataset.more; return; }
   if (ev.target.closest('#top-search')) { go('list'); $('#side-q').focus(); return; }
   const g = ev.target.closest('[data-go]');
-  if (g) { if (g.dataset.sort || g.dataset.setf) { if (g.dataset.sort) $('#side-sort').value = g.dataset.sort; const fl = g.dataset.setf || 'all'; if (fl === 'all') sideView = 'all'; renderList(fl); } go(g.dataset.go, g.dataset.panel); return; }
+  if (g) { if (g.dataset.sort || g.dataset.setf) { if (g.dataset.sort) $('#side-sort').value = g.dataset.sort; const fl = g.dataset.setf || 'all'; if (fl === 'all') listSec = SEC_ALL; renderList(fl); } go(g.dataset.go, g.dataset.panel); return; }
   const sg = ev.target.closest('[data-sig]');
   if (sg) { showScreen('signal', sg.dataset.sig); history.replaceState(history.state, '', `#${screenHash('signal')}`); return; }
   const mt = ev.target.closest('[data-mktab]');
@@ -4046,12 +4083,14 @@ document.addEventListener('click', ev => {
   const fm = ev.target.closest('#f-more');
   if (fm) { openFilter(fm); return; }
   const lf = ev.target.closest('[data-lf]');
-  if (lf) { closeMinMenu(); sideView = 'all'; renderList(lf.dataset.lf); return; }
-  if (ev.target.closest('[data-bysec]')) { sideView = 'sector'; renderList('all'); return; }
+  if (lf) { closeMinMenu(); if (lf.dataset.lf === 'all' && !inSec()) listSec = SEC_ALL; renderList(lf.dataset.lf); keepHash(); return; }
+  if (ev.target.closest('[data-bysec]')) { listSec = null; $('#side-q').value = ''; renderList('all'); keepHash(); return; }
+  const ls = ev.target.closest('[data-lsec]');
+  if (ls) { if (!ls.dataset.lsec && history.state?.ls) { history.back(); return; } listSec = ls.dataset.lsec || null; go('list'); if (listSec) history.replaceState({...history.state, ls: 1}, ''); renderList(); scrollTo(0, 0); return; }
   const f = ev.target.closest('[data-filter]');
-  if (f) { if (f.dataset.filter === 'all') sideView = 'all'; renderList(f.dataset.filter); }
+  if (f) { renderList(f.dataset.filter); keepHash(); }
   const v = ev.target.closest('[data-view]');
-  if (v) { v.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === v))); if (sideFilter === 'fav' && groups.length) favView = v.dataset.view; else sideView = v.dataset.view; renderList(); }
+  if (v) { v.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === v))); if (sideFilter === 'fav' && groups.length) favView = v.dataset.view; else favSide = v.dataset.view; renderList(); }
 });
 document.addEventListener('input', ev => {
   if (ev.target.id === 'g-q') { gw.q = ev.target.value; $('#g-rows').innerHTML = grpPickRows(); }
