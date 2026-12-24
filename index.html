@@ -2349,7 +2349,7 @@ function renderHome() {
 
 /* ---------------- 시장지표: 지수·금리·유가 · 마켓맵 · 상대강도 ---------------- */
 const MAC = DATA.macro || {};
-const map = {mode: matchMedia('(max-width: 1100px)').matches ? 'sec' : 'sym', iv: 'day', sec: null, grp: null};
+const map = {mode: 'sym', back: false, iv: 'day', sec: null, grp: null};
 let rsView = 'ytd', rsH = 360;
 /* 선이 여러 개면 점선 없이 색으로만 구분한다 */
 const LINE_C = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)'];
@@ -2555,7 +2555,7 @@ function renderMarket() { $('#s-market').innerHTML = `
     <div class="macro"><section class="card" id="m-idx"></section><section class="card" id="m-vix"></section><section class="card" id="m-rate"></section></div>
   </div>
   <div class="mkp" data-t="map"><section class="card mapcard" id="mapcard">
-    <div class="card-head"><h2>마켓맵 <small id="map-sub"></small></h2><div class="ctrl">${segBtns('mv', map.mode, isM() ? [['sec', '섹터'], ['grp', '업종'], ['sym', '종목']] : [['sym', '종목'], ['grp', '업종'], ['sec', '섹터']], '보기')}${segBtns('mp', map.iv, [['day', '오늘'], ['week', '1주'], ['month', '1개월'], ['quarter', '3개월']], '기간')}<button class="linkbtn" type="button" data-mfull>크게 보기</button></div></div>
+    <div class="card-head"><h2>마켓맵 <small id="map-sub"></small></h2><div class="ctrl">${segBtns('mv', map.mode, [['sym', '종목'], ['grp', '업종'], ['sec', '섹터']], '보기')}${segBtns('mp', map.iv, [['day', '오늘'], ['week', '1주'], ['month', '1개월'], ['quarter', '3개월']], '기간')}<button class="linkbtn" type="button" data-mfull>크게 보기</button></div></div>
     <div class="mapchips" id="map-chips" role="group" aria-label="섹터"></div>
     <div class="map" id="map"></div>
     <div class="map-foot" id="map-foot"></div>
@@ -2641,9 +2641,9 @@ function marketClick(d) {
   if ('sf' in d || 'sr' in d) { if (d.sf) rsk.f = d.sf; else rsk.r = +d.sr; drawRs(); return; }
   if ('rsv' in d) { rsView = d.rsv; drawRs(); return; }
   if ('mfull' in d) { const c = $('#mapcard'), on = c.classList.toggle('full'); $('[data-mfull]').textContent = on ? '닫기' : '크게 보기'; document.body.style.overflow = on ? 'hidden' : ''; }
-  if ('mv' in d) { map.mode = d.mv; if (d.mv === 'sec') map.sec = map.grp = null; press('mv', map.mode); }
+  if ('mv' in d) { map.mode = d.mv; map.back = false; if (d.mv === 'sec') map.sec = map.grp = null; press('mv', map.mode); }
   if ('mp' in d) { map.iv = d.mp; press('mp', map.iv); }
-  if ('ms' in d) { map.sec = d.ms || null; map.grp = null; if (map.sec && map.mode === 'sec') { map.mode = 'sym'; press('mv', 'sym'); } else if (!map.sec && isM()) { map.mode = 'sec'; press('mv', 'sec'); } }
+  if ('ms' in d) { map.sec = d.ms || null; map.grp = null; if (map.sec && map.mode === 'sec') { map.mode = 'sym'; map.back = isM(); press('mv', 'sym'); } else if (!map.sec && map.back) { map.back = false; map.mode = 'sec'; press('mv', 'sec'); } }
   if ('mg' in d) { map.grp = map.grp === d.mg ? null : d.mg; map.sec = null; map.mode = 'sym'; press('mv', 'sym'); }
   drawMap();
 }
