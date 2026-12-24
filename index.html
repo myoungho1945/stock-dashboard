@@ -1883,7 +1883,7 @@ function grpClick(t) {
   if ((e = at('gsel'))) { const g = e.dataset.gsel; gSel = /^\d/.test(g) ? groups[+g] : g; enterScope(); renderList('fav'); $(`[data-gsel="${g}"]`)?.focus({preventScroll: true}); return true; }
   if ((e = at('ggo') || at('gdrag'))) { const g = e.dataset.ggo || e.dataset.gdrag; goGroup(/^\d/.test(g) ? groups[+g] : g); return true; }
   if ((e = at('hnd'))) { const s = e.dataset.hnd; openGrp({v: sideFilter === 'fav' && document.body.dataset.screen === 'list' ? 'move' : 'pick', sym: s}, e); return true; }
-  if ((e = at('mv'))) { const d = e.dataset.mv; moveSym(gw.sym, d); drawGrp(false); ($(`[data-mv="${d}"]:not([disabled])`) || $('#grp-t')).focus({preventScroll: true}); return true; }
+  if (gw && (e = at('mv'))) { const d = e.dataset.mv; moveSym(gw.sym, d); drawGrp(false); ($(`[data-mv="${d}"]:not([disabled])`) || $('#grp-t')).focus({preventScroll: true}); return true; }
   if ((e = at('gto'))) { const s = gw.sym, to = groups[+e.dataset.gto], from = gSel; if (!to.s.includes(s)) to.s.push(s); from.s = from.s.filter(x => x !== s); saveGroups(); closeGrp(); toast(`${nameKo(s)}: ${from.n} → ${to.n}`); return true; }
   if (at('gnew')) { openGrp({v: 'new', sym: gw?.sym}, at('gnew')); return true; }
   if ((e = at('gedit'))) { openGrp({v: 'edit', i: +e.dataset.gedit}, e); return true; }
